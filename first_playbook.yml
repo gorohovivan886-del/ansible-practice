@@ -1,0 +1,12 @@
+---
+- name: Первый playbook
+  hosts: all
+  become: true
+  tasks:
+    - name:
+      command: uptime
+      register: uptime_result
+
+    - name: Показать uptime
+      debug:
+        var: uptime_result.stdout

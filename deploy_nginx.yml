@@ -1,0 +1,31 @@
+---
+- name: Настроить Nginx на всех серверах
+  hosts: all
+  become: true
+  vars:
+    nginx_port: 8080
+    server_name: myapp
+  tasks:
+    - name: Установить Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Положить index.html из шаблона
+      template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+      notify: Restart nginx
+
+    - name: Убедиться, что Nginx запущен и в автозагрузке
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Restart nginx
+      service:
+        name: nginx
+        state: restarted

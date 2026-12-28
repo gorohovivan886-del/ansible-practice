@@ -1,0 +1,6 @@
+---
+- name: TEMPLATE WORKS
+  ansible.builtin.template:
+    src: redis.conf.j2
+    dest: /tmp/redis.conf
+  notify: restart redis

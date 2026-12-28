@@ -1,0 +1,9 @@
+---
+- name: INSTALL UTILS ALL SERVERS
+  hosts: all
+  become: true
+  tasks:
+    - name: Установить iotop
+      apt:
+        name: iotop
+        state: present

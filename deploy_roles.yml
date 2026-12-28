@@ -1,0 +1,6 @@
+---
+- name: Настроить nginx на всех серверах
+  hosts: all
+  become: true
+  roles:
+    - redis

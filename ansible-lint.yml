@@ -1,0 +1,7 @@
+profile: moderate
+exclude_paths:
+  - vars_playbook.yml
+  - roles/redis/tests/
+skip_list:
+  - var-naming[no-role-prefix]
+  - yaml[empty-lines]

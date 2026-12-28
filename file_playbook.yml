@@ -1,0 +1,27 @@
+---
+- name: CREATE DIRECTORY, FILE, USER, AND SERVICE FOR MENEGER_WORKER SERVER
+  hosts: all
+  become: true
+  tasks:
+    - name: Create a directory
+      file:
+        path: /tmp/ansible_test
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Create a file
+      copy:
+        content: "Hello from Ansible"
+        dest: /tmp/ansible_test/hello.txt
+
+    - name: Create a new user
+      user:
+        name: ansible_user_test
+        state: present
+
+    - name: Start nginx service
+      service:
+        name: nginx
+        state: started

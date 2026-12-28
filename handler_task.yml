@@ -1,0 +1,19 @@
+---
+- name: HANDLER AND NOTIFY PLAYBOOK
+  hosts: all
+  become: true
+  vars:
+    server_name: UBUNTU_SERVER
+  tasks:
+    - name: Add hand and notify on playbook
+      template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+      notify:
+        - Restart nginx
+
+  handlers:
+    - name: Restart nginx
+      ansible.builtin.service:
+        name: nginx
+        state: restarted

@@ -1,0 +1,11 @@
+---
+profile: moderate
+exclude_paths:
+  - .cache/
+  - .github/
+skip_list:
+  - yaml[line-length]
+warn_list:
+  - experimental
+enable_list:
+  - no-log-password
