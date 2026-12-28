@@ -1,0 +1,75 @@
+name: Deploy Ansible Playbook Manager Server
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Ansible
+        run: |
+          sudo apt update
+          sudo apt install -y ansible
+
+      - name: Install for check ansible-lint
+        run: |
+          sudo apt update
+          sudo apt install python3-pip
+          sudo pip3 install ansible-lint
+
+      - name: Check Ansible
+        run: ansible-lint
+
+      - name: Check syntax YML for playbook
+        run: |
+          sudo apt update
+          sudo apt install yamlint
+          yamlint --version
+          yamlint .
+
+      - name: Check all syntax playbook
+        run: ansible-playbook --syntax-check
+
+  deploy:
+    needs: lint
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Ansible
+        run: |
+          sudo apt update
+          sudo apt install -y ansible
+
+      - name: Connect to meneger server(deploy)
+        uses: appleboy/ssh-action@v1
+        with:
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          no_log: true
+
+      - name: Create vault pass file
+        run: |
+          print '%s' "${{secrets.ANSIBLE_VAULT_PASSWORD}}" > /tmp/vault_pass
+          chmod 600 /tmp/vault_pass
+
+      - name: Start playbook
+        run: |
+          cd /root/ansible_practice
+          ansible-playbook -i hosts.ini deploy-roles.yml --vault-password-file ~/.tmp/vault_pass
+          rm -f ~/.tmp/vault_pass
+          
+
+      
+          
+      
+    
+   
+    
