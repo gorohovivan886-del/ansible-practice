@@ -48,7 +48,6 @@ jobs:
         run: |
           printf '%s' "${{ secrets.ANSIBLE_VAULT_PASSWORD }}" > /tmp/vault_pass
           chmod 600 /tmp/vault_pass
-        no_log: true
 
       - name: Start playbook
         uses: appleboy/ssh-action@v1
