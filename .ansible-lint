@@ -1,0 +1,4 @@
+exclude_paths:
+  - group_vars/
+  - host_vars/
+  - roles/redis/vars/
