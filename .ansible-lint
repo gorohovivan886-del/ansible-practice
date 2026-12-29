@@ -1,4 +1,11 @@
 exclude_paths:
-  - group_vars/
-  - host_vars/
-  - roles/redis/vars/
+  - roles/geerlingguy.nginx/
+  - roles/geerlingguy.postgresql/
+  - my_role/
+  - first_playbook.yml
+  - file_playbook.yml
+  - template_task.yml
+  - utils_playbook.yml
+  - vars_playbook.yml
+  - deploy_nginx.yml
+  - handler_task.yml
