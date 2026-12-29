@@ -19,9 +19,11 @@ jobs:
           pip install ansible ansible-lint
 
       - name: Check Ansible
-        run: | 
+        env:
+          ANSIBLE_VAULT_PASSWORD_FILE: /tmp/vault_pass
+        run: |
           echo "${{ secrets.ANSIBLE_VAULT_PASSWORD }}" > /tmp/vault_pass
-          ansible-lint --vault-password-file /tmp/vault_pass
+          ansible-lint
 
       - name: Check syntax YML for playbook
         run: |
