@@ -1,4 +1,5 @@
 exclude_paths:
+  - roles/nginx
   - group_vars/
   - host_vars/
   - roles/redis/vars/
