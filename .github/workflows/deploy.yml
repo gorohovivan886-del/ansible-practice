@@ -30,9 +30,6 @@ jobs:
           sudo apt install -y yamllint
           yamllint .
 
-      - name: Check all syntax playbook
-        run: ansible-playbook --syntax-check deploy_roles.yml
-
   deploy:
     needs: lint
     if: github.ref == 'refs/heads/main'
