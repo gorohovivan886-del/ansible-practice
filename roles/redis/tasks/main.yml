@@ -4,4 +4,4 @@
     src: redis.conf.j2
     dest: /tmp/redis.conf
     mode: "0644"
-  notify: restart redis
+  notify: Restart redis
