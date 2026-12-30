@@ -1,18 +1,18 @@
 ---
 - name: Установить Nginx
-  apt:
+  ansible.builtin.apt:
     name: nginx
     state: present
     update_cache: true
 
 - name: Положить index.html из шаблона
-  template:
+  ansible.builtin.template:
     src: index.html.j2
     dest: /var/www/html/index.html
   notify: restart nginx
 
 - name: Убедиться, что Nginx запущен и в автозагрузке
-  service:
+  ansible.builtin.service:
     name: nginx
     state: started
     enabled: true
