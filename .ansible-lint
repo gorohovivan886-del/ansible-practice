@@ -1,5 +1,5 @@
 exclude_paths:
-  - roles/nginx
+  - roles/nginx/
   - group_vars/
   - host_vars/
   - roles/redis/vars/
@@ -15,3 +15,4 @@ exclude_paths:
   - handler_task.yml
   - roles/redis/tests/
   - roles/nginx/tests/
+  - roles/redis/meta/
