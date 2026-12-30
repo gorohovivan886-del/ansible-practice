@@ -50,15 +50,25 @@ jobs:
           printf '%s' "${{ secrets.ANSIBLE_VAULT_PASSWORD }}" > /tmp/vault_pass
           chmod 600 /tmp/vault_pass
 
+      - name: Copy files to manager
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: root
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: "deploy_roles.yml,hosts.ini,ansible.cfg,roles/,group_vars/,host_vars/"
+          target: "/root/ansible-practice"
+
       - name: Start playbook
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.SSH_HOST }}
           username: root
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          source: "deploy_roles.yml,hosts.ini,ansible.cfg,roles/,group_vars/,host_vars/"
-          target: "/root/ansible_practice/"
           script: |
             cd /root/ansible_practice
             ansible-playbook -i hosts.ini deploy_roles.yml --vault-password-file /tmp/vault_pass
             rm -f /tmp/vault_pass
+
+
+
