@@ -44,11 +44,6 @@ jobs:
           sudo apt install -y python3-pip
           pip install ansible
 
-      - name: Create vault pass file
-        run: |
-          printf '%s' "${{ secrets.ANSIBLE_VAULT_PASSWORD }}" > /tmp/vault_pass
-          chmod 600 /tmp/vault_pass
-
       - name: Copy files to manager
         uses: appleboy/scp-action@v1
         with:
