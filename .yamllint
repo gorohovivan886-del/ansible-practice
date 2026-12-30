@@ -1,0 +1,7 @@
+ignore: |
+  group_vars/
+  host_vars/
+  roles/redis/vars/
+  roles/redis/defaults/
+  roles/nginx/vars/
+  roles/nginx/defaults/
