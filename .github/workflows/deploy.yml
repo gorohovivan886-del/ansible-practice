@@ -65,6 +65,8 @@ jobs:
           username: root
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
+            printf '%s' "${{ secrets.ANSIBLE_VAULT_PASSWORD }}" > /tmp/vault_pass
+            chmod 600 /tmp/vault_pass
             cd /root/ansible_practice
             ansible-playbook -i hosts.ini deploy_roles.yml --vault-password-file /tmp/vault_pass
             rm -f /tmp/vault_pass
