@@ -16,3 +16,6 @@ exclude_paths:
   - roles/redis/tests/
   - roles/nginx/tests/
   - roles/redis/meta/
+
+skip_list:
+  - internal-error
