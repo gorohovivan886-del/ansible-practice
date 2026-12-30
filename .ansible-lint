@@ -13,3 +13,5 @@ exclude_paths:
   - vars_playbook.yml
   - deploy_nginx.yml
   - handler_task.yml
+  - roles/redis/tests/
+  - roles/nginx/tests/
