@@ -1,4 +1,7 @@
 exclude_paths:
+  - group_vars/
+  - host_vars/
+  - roles/redis/vars/
   - roles/geerlingguy.nginx/
   - roles/geerlingguy.postgresql/
   - my_role/
